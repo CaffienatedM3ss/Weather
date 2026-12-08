@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Weeb</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="weather.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-cyan-50 via-sky-50 to-white font-sans text-slate-900 antialiased">
+
+    <main class="mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Intro / hero -->
+        <section id="intro" class="grid items-center gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-14">
+            <div class="text-center md:text-left">
+                <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-sky-700 shadow-sm">
+                    <i data-lucide="sparkles" class="h-4 w-4" aria-hidden="true"></i>
+                    Anime-powered weather
+                </p>
+                <h1 class="font-['Bangers'] text-7xl leading-none tracking-wider text-slate-900 sm:text-8xl">
+                    Weather <span class="text-sky-600">Weeb</span>
+                </h1>
+                <p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-slate-600 md:mx-0">
+                    Here at Weather Weeb we bring you all the greatest in weebtastic,
+                    anime-powered weather. All our forecasts have power levels over 9000!
+                </p>
+                <p class="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-sky-800 md:justify-start">
+                    <i data-lucide="map-pin" class="h-4 w-4" aria-hidden="true"></i>
+                    Weather from four cities
+                </p>
+            </div>
+
+            <div class="relative mx-auto w-full max-w-[330px] md:ml-auto md:mr-0">
+                <div class="absolute -inset-3 rounded-[2rem] bg-sky-200/60 blur-2xl" aria-hidden="true"></div>
+                <img
+                    src="weatherman-anime.png"
+                    alt="Anime-style weather presenter smiling and pointing toward a forecast map"
+                    title="Dr. Roberson"
+                    class="relative aspect-[4/5] w-full rounded-3xl border-4 border-white object-cover shadow-xl shadow-sky-200/70"
+                >
+                <div class="absolute -bottom-4 left-5 inline-flex items-center gap-2 rounded-full bg-violet-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-violet-200">
+                    <i data-lucide="cloud-sun" class="h-4 w-4" aria-hidden="true"></i>
+                    Forecast mode: ON
+                </div>
+            </div>
+        </section>
+
+        <section id="weather" aria-labelledby="weather-heading" class="pb-14 pt-8">
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <p class="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-sky-700">The forecast board</p>
+                    <h2 id="weather-heading" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Weather right now</h2>
+                </div>
+                <p class="text-sm text-slate-500">Powered by Open-Meteo</p>
+            </div>
+
+            <!-- Starter data: replace these four example cards with live weather. -->
+            <div id="weather-cards" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <article data-location="Exampleville" class="weather-card rounded-3xl border border-sky-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="card-title text-xl font-extrabold">Exampleville</h3>
+                        <i data-lucide="map-pin" class="h-4 w-4 text-sky-500" aria-hidden="true"></i>
+                    </div>
+                    <p class="card-subtitle mt-2 min-h-10 text-sm text-slate-500">Partly Cloudy - 72&deg;F</p>
+                    <div class="my-5 flex h-28 items-center justify-center rounded-2xl bg-sky-50">
+                        <span class="card-icon text-sky-600">
+                            <i data-lucide="cloud-sun" class="h-14 w-14" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="card-link flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        7-day forecast
+                        <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                <article data-location="Exampleville" class="weather-card rounded-3xl border border-sky-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="card-title text-xl font-extrabold">Exampleville</h3>
+                        <i data-lucide="map-pin" class="h-4 w-4 text-sky-500" aria-hidden="true"></i>
+                    </div>
+                    <p class="card-subtitle mt-2 min-h-10 text-sm text-slate-500">Partly Cloudy - 72&deg;F</p>
+                    <div class="my-5 flex h-28 items-center justify-center rounded-2xl bg-sky-50">
+                        <span class="card-icon text-sky-600">
+                            <i data-lucide="cloud-sun" class="h-14 w-14" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="card-link flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        7-day forecast
+                        <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                <article data-location="Exampleville" class="weather-card rounded-3xl border border-sky-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="card-title text-xl font-extrabold">Exampleville</h3>
+                        <i data-lucide="map-pin" class="h-4 w-4 text-sky-500" aria-hidden="true"></i>
+                    </div>
+                    <p class="card-subtitle mt-2 min-h-10 text-sm text-slate-500">Partly Cloudy - 72&deg;F</p>
+                    <div class="my-5 flex h-28 items-center justify-center rounded-2xl bg-sky-50">
+                        <span class="card-icon text-sky-600">
+                            <i data-lucide="cloud-sun" class="h-14 w-14" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="card-link flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        7-day forecast
+                        <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                    </button>
+                </article>
+
+                <article data-location="Exampleville" class="weather-card rounded-3xl border border-sky-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="card-title text-xl font-extrabold">Exampleville</h3>
+                        <i data-lucide="map-pin" class="h-4 w-4 text-sky-500" aria-hidden="true"></i>
+                    </div>
+                    <p class="card-subtitle mt-2 min-h-10 text-sm text-slate-500">Partly Cloudy - 72&deg;F</p>
+                    <div class="my-5 flex h-28 items-center justify-center rounded-2xl bg-sky-50">
+                        <span class="card-icon text-sky-600">
+                            <i data-lucide="cloud-sun" class="h-14 w-14" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="card-link flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        7-day forecast
+                        <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+                    </button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-sky-100 bg-white/70 px-5 py-6 text-center text-sm text-slate-500">
+        &copy; 2026 Weebalicious Inc.
+    </footer>
+
+    <!-- Native HTML dialog: Your 7-day forecast will go here -->
+    <dialog id="weather-modal" aria-labelledby="modal-title" class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-3xl border border-sky-100 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm">
+        <div class="flex max-h-[85vh] flex-col">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-5 sm:px-7">
+                <div>
+                    <p class="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-sky-700">Your next seven days</p>
+                    <h2 id="modal-title" class="text-2xl font-extrabold">Forecast for Exampleville</h2>
+                </div>
+                <button id="close-modal" type="button" aria-label="Close forecast" class="rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-sky-600">
+                    <i data-lucide="x" class="h-6 w-6" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto px-5 py-3 sm:px-7">
+                <p id="forecast-status" class="py-8 text-center text-slate-500" role="status">Add 7-day forecast here.</p>
+                <ul id="forecast-list" class="divide-y divide-slate-100" aria-label="Seven-day weather forecast"></ul>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Lucide turns data-lucide placeholders into SVG icons. -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+</html>
